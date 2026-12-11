@@ -2,7 +2,7 @@ from tkinter import *
 from tkinter import ttk
 from test import *
 import os
-
+from PIL import ImageGrab
 
 class mainwindow():
     def __init__(self, root):
@@ -59,6 +59,23 @@ class mainwindow():
 
         self.canvas = Canvas(mainframe, width = 1000, height = 1000, bg = "white")
         self.canvas.grid(row = 0, column = 0)
+
+        # save_frame = Frame(sideframe)
+        # save_frame.grid(row = 3, column = 0)
+
+        # Button(save_frame, text = "Save Image", command = self.save_image).grid(row = 0, column = 0)
+
+    def save_image(self):
+        self.root.update()
+
+        x = self.root.winfo_rootx() + self.canvas.winfo_x()
+        y = self.root.winfo_rooty() + self.canvas.winfo_y()
+        x1 = x + self.canvas.winfo_width()
+        y1 = y + self.canvas.winfo_height()
+
+        image = ImageGrab.grab(bbox = (x, y, x1, y1))
+        image.save("tst.png")
+        print("fugs")
 
     def clear(self):
         self.canvas.create_rectangle(0, 0, 1000, 1000, outline = "white", fill = "white")
